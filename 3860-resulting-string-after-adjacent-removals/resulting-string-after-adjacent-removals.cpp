@@ -6,14 +6,14 @@ public:
         int n = s.size();
 
         for(int i=0;i<n;i++){
-            if(!st.empty() && abs((st.top()-'a') - (s[i]-'a'))==1){
+            char c = s[i];
+
+            if(!st.empty() && 
+              (abs(st.top() - c) == 1 || abs(st.top() - c) == 25)) {
                 st.pop();
             }
-            else if(!st.empty() && ((s[i]=='a' && st.top()=='z') || (s[i]=='z' && st.top()=='a')) ){
-                st.pop();
-            }
-            else{
-                st.push(s[i]);
+            else {
+                st.push(c);
             }
         }
 
